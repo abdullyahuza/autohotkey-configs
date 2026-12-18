@@ -1,0 +1,5 @@
+# Keep credentials and local logs out of this repo
+creds.txt
+*-creds.txt
+*.log
+*.tmp
