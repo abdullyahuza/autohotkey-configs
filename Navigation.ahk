@@ -1,4 +1,5 @@
 #Requires AutoHotkey v2.0
+#UseHook
 
 ; Left Alt acts as the navigation modifier.
 ; The * prefix lets these work even if modifiers such as Shift/Ctrl are held.
@@ -10,7 +11,7 @@ Nav(key) {
         mods .= "+"
     if GetKeyState("Ctrl", "P")
         mods .= "^"
-    Send mods "{" key "}"
+    SendEvent mods "{" key "}"
 }
 
 ; Core navigation
@@ -22,6 +23,8 @@ Nav(key) {
 *<!o::Nav("PgDn")
 *<!vkBC::Nav("Home")  ; comma (,) — vkBC is layout-safe
 *<!vkBE::Nav("End")   ; period (.) — vkBE is layout-safe
+*<!h::Nav("Home")     ; alternative
+*<!n::Nav("End")      ; alternative
 
 ; Keys often missing or awkward on compact/gaming keyboards
 *<!x::Nav("Delete")
@@ -29,9 +32,9 @@ Nav(key) {
 *<!t::Nav("Tab")
 *<!e::Nav("Esc")
 *<!r::Nav("Enter")
-*<!p::Send "{PrintScreen}"
+*<!p::SendEvent "{PrintScreen}"
 
 ; Media keys (useful if the keyboard has no dedicated media controls)
-*<![::Send "{Volume_Down}"
-*<!]::Send "{Volume_Up}"
-*<!\::Send "{Volume_Mute}"
+*<![::SendEvent "{Volume_Down}"
+*<!]::SendEvent "{Volume_Up}"
+*<!\::SendEvent "{Volume_Mute}"

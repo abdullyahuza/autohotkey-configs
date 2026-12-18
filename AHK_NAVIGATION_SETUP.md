@@ -28,8 +28,8 @@ Use **Left Alt** as a navigation modifier, mainly because the Onikuma gaming key
 | `l` | Right | Move right |
 | `u` | PgUp | Page up |
 | `o` | PgDn | Page down |
-| `,` | Home | Start of line/row |
-| `.` | End | End of line/row |
+| `,` (or `h`) | Home | Start of line/row |
+| `.` (or `n`) | End | End of line/row |
 | `x` | Delete | Delete forward |
 | `b` | Backspace | Delete backward |
 | `t` | Tab | Tab / move to next field |
