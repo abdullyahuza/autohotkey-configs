@@ -20,8 +20,8 @@ Nav(key) {
 *<!l::Nav("Right")
 *<!u::Nav("PgUp")
 *<!o::Nav("PgDn")
-*<!,::Nav("Home")
-*<!.::Nav("End")
+*<!vkBC::Nav("Home")  ; comma (,) — vkBC is layout-safe
+*<!vkBE::Nav("End")   ; period (.) — vkBE is layout-safe
 
 ; Keys often missing or awkward on compact/gaming keyboards
 *<!x::Nav("Delete")
