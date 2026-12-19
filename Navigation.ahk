@@ -28,6 +28,7 @@ Nav(key) {
 
 ; Keys often missing or awkward on compact/gaming keyboards
 *<!x::Nav("Delete")
+*<!d::Nav("Delete")   ; alternative
 *<!b::Nav("Backspace")
 *<!t::Nav("Tab")
 *<!e::Nav("Esc")
