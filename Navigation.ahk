@@ -11,7 +11,11 @@ Nav(key) {
         mods .= "+"
     if GetKeyState("Ctrl", "P")
         mods .= "^"
+    ; Release physical Alt momentarily so Explorer/app menus don't intercept the key.
+    SendEvent "{Blind}{LAlt up}"
     SendEvent mods "{" key "}"
+    if GetKeyState("LAlt", "P")
+        SendEvent "{Blind}{LAlt down}"
 }
 
 ; Core navigation
