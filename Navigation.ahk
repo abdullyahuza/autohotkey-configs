@@ -1,5 +1,6 @@
 #Requires AutoHotkey v2.0
 #UseHook
+A_MenuMaskKey := "vkE8"  ; prevents Alt-up from activating the window menu
 
 ; Left Alt acts as the navigation modifier.
 ; The * prefix lets these work even if modifiers such as Shift/Ctrl are held.
@@ -11,9 +12,10 @@ Nav(key) {
         mods .= "+"
     if GetKeyState("Ctrl", "P")
         mods .= "^"
-    ; Release physical Alt momentarily so Explorer/app menus don't intercept the key.
-    SendEvent "{Blind}{LAlt up}"
-    SendEvent mods "{" key "}"
+    ; Mask Alt release so the menu bar doesn't activate, then release Alt so the
+    ; target app receives a plain nav key (not Alt+key). Restore Alt if still held.
+    SendEvent "{Blind}{vkE8 down}{LAlt up}{vkE8 up}"
+    SendEvent "{Blind}" mods "{" key "}"
     if GetKeyState("LAlt", "P")
         SendEvent "{Blind}{LAlt down}"
 }
